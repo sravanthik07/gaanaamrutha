@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { students } from './data.js'
+import { students, type Student } from './data'
 
-const TABS = ['All', 'Renewals', 'Active', 'Engaged', 'Disengaged', 'Subscription expired']
+const TABS = ['All', 'Renewals', 'Active', 'Engaged', 'Disengaged', 'Subscription expired'] as const
+type Tab = (typeof TABS)[number]
 
 // renewal: 0 = this month, 1 = last month, 2 = two months ago, null = not due
 const MONTHS = [2, 1, 0].map((ago) => {
@@ -11,15 +12,15 @@ const MONTHS = [2, 1, 0].map((ago) => {
   return { ago, label: d.toLocaleDateString('en-IN', { month: 'long' }) }
 })
 
-const inTab = (s, tab) =>
+const inTab = (s: Student, tab: Tab) =>
   tab === 'All' || (tab === 'Renewals' ? s.renewal !== null : s.status === tab)
 
-const reminderLink = (s) =>
+const reminderLink = (s: Student) =>
   'https://wa.me/?text=' +
   encodeURIComponent(`Namaskaram. ${s.name}'s ${s.course} classes are due for renewal. Gaanaamrutha`)
 
-export default function StudentTable({ initialTab }) {
-  const [tab, setTab] = useState(initialTab === 'renewals' ? 'Renewals' : 'All')
+export default function StudentTable({ initialTab }: { initialTab?: string }) {
+  const [tab, setTab] = useState<Tab>(initialTab === 'renewals' ? 'Renewals' : 'All')
   const [query, setQuery] = useState('')
   const [course, setCourse] = useState('')
   const [months, setMonths] = useState([0, 1, 2])
@@ -28,11 +29,11 @@ export default function StudentTable({ initialTab }) {
   const shown = students.filter(
     (s) =>
       inTab(s, tab) &&
-      (tab !== 'Renewals' || months.includes(s.renewal)) &&
+      (tab !== 'Renewals' || months.includes(s.renewal!)) &&
       (!course || s.course === course) &&
       s.name.toLowerCase().includes(query.trim().toLowerCase()),
   )
-  const toggle = (m) => setMonths(months.includes(m) ? months.filter((x) => x !== m) : [...months, m])
+  const toggle = (m: number) => setMonths(months.includes(m) ? months.filter((x) => x !== m) : [...months, m])
 
   return (
     <>

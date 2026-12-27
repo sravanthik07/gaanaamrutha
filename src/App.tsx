@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { teacher } from './data.js'
-import Home from './pages/Home.jsx'
-import Classes from './pages/Classes.jsx'
-import Students from './pages/Students.jsx'
-import Student from './pages/Student.jsx'
+import { teacher } from './data'
+import Home from './pages/Home'
+import Classes from './pages/Classes'
+import Students from './pages/Students'
+import Student from './pages/Student'
 
 const MENU = [
   ['', 'Home'],

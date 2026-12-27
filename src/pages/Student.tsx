@@ -1,6 +1,6 @@
-import { pendingReviews, students } from '../data.js'
+import { pendingReviews, students } from '../data'
 
-export default function Student({ id }) {
+export default function Student({ id }: { id: string }) {
   const student = students.find((s) => s.id === id)
   if (!student) return <p>Student not found. <a href="#/students">Back to students</a></p>
   const takes = pendingReviews.filter((r) => r.studentId === id)

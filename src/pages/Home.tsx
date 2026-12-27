@@ -1,5 +1,5 @@
-import { pendingReviews, todaysClasses } from '../data.js'
-import StudentTable from '../StudentTable.jsx'
+import { pendingReviews, todaysClasses } from '../data'
+import StudentTable from '../StudentTable'
 
 export default function Home() {
   return (
