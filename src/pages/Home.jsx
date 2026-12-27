@@ -10,11 +10,14 @@ function due(submittedAt) {
 export default function Home() {
   return (
     <>
-      <h1>Today</h1>
-      <div className="stats">
-        <div><strong>{todaysClasses.length}</strong>classes today</div>
-        <div><strong>{pendingReviews.length}</strong>recordings to review</div>
-        <div><strong>{students.length}</strong>students</div>
+      <div className="hero">
+        <h1>Namaskaram</h1>
+        <p>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <dl className="arches">
+          <div><dt>Classes today</dt><dd>{todaysClasses.length}</dd></div>
+          <div><dt>To review</dt><dd>{pendingReviews.length}</dd></div>
+          <div><dt>Students</dt><dd>{students.length}</dd></div>
+        </dl>
       </div>
 
       <section>

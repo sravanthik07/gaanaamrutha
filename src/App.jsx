@@ -22,7 +22,7 @@ export default function App() {
   return (
     <>
       <header>
-        <a className="brand" href="#/">Gaanaamrutha</a>
+        <a className="brand" href="#/">Gaanaamrutha<small>Sangeethaalaya</small></a>
         <nav>
           <a href="#/" aria-current={inStudents ? undefined : 'page'}>Home</a>
           <a href="#/students" aria-current={inStudents ? 'page' : undefined}>Students</a>
@@ -33,6 +33,7 @@ export default function App() {
       <main>
         {inStudents ? (id ? <Student id={id} /> : <Students />) : <Home />}
       </main>
+      <footer aria-hidden="true">Sa  Ri  Ga  Ma  Pa  Da  Ni  Sa</footer>
     </>
   )
 }
