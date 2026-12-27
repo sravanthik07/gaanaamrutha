@@ -1,0 +1,28 @@
+// Sample data only. Every name here is made up.
+// Replace these exports with database reads when the backend is added.
+
+const hoursAgo = (h) => new Date(Date.now() - h * 3600_000)
+
+export const REVIEW_TARGET_HOURS = 48
+
+export const teacher = { name: 'Demo Teacher' }
+
+export const students = [
+  { id: 's1', name: 'Ananya R.', course: 'Carnatic Classical Vocal', level: 'Preparatory', done: 7, total: 12, next: 'Today, 5:00 PM' },
+  { id: 's2', name: 'Karthik M.', course: 'Telugu Film Music', level: 'Preparatory', done: 3, total: 12, next: 'Today, 6:00 PM' },
+  { id: 's3', name: 'Meghana S.', course: 'Carnatic Classical Vocal', level: 'Intermediate', done: 15, total: 24, next: 'Today, 7:00 PM' },
+  { id: 's4', name: 'Rohit V.', course: 'Kannada Film Music', level: 'Preparatory', done: 9, total: 12, next: 'Tomorrow, 5:00 PM' },
+  { id: 's5', name: 'Sahana K.', course: 'Telugu Karaoke', level: 'Preparatory', done: 1, total: 12, next: 'Tomorrow, 6:00 PM' },
+]
+
+export const todaysClasses = [
+  { id: 'c1', time: '5:00 PM', studentId: 's1', topic: 'Sarali varisai' },
+  { id: 'c2', time: '6:00 PM', studentId: 's2', topic: 'Breath control' },
+  { id: 'c3', time: '7:00 PM', studentId: 's3', topic: 'Geethams' },
+]
+
+export const pendingReviews = [
+  { id: 'r1', studentId: 's3', lesson: 'Geetham practice', submittedAt: hoursAgo(50) },
+  { id: 'r2', studentId: 's1', lesson: 'Sarali varisai 1–4', submittedAt: hoursAgo(30) },
+  { id: 'r3', studentId: 's4', lesson: 'Pallavi practice', submittedAt: hoursAgo(5) },
+]
