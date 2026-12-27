@@ -11,8 +11,9 @@ npm run dev
 
 ## Teacher portal
 
-- [x] Teacher home: today's classes, recordings waiting for review
-- [x] Student list, search and progress
+- [x] Teacher home and side menu
+- [x] My classes: today's classes, recordings waiting for review
+- [x] Students: search, course filter, status tabs, renewals, progress
 - [ ] Reference recordings
 - [ ] Review and scoring
 - [ ] Graded exams and certificates

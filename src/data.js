@@ -8,11 +8,11 @@ export const REVIEW_TARGET_HOURS = 48
 export const teacher = { name: 'Demo Teacher' }
 
 export const students = [
-  { id: 's1', name: 'Ananya R.', course: 'Carnatic Classical Vocal', level: 'Preparatory', done: 7, total: 12, next: 'Today, 5:00 PM' },
-  { id: 's2', name: 'Karthik M.', course: 'Telugu Film Music', level: 'Preparatory', done: 3, total: 12, next: 'Today, 6:00 PM' },
-  { id: 's3', name: 'Meghana S.', course: 'Carnatic Classical Vocal', level: 'Intermediate', done: 15, total: 24, next: 'Today, 7:00 PM' },
-  { id: 's4', name: 'Rohit V.', course: 'Kannada Film Music', level: 'Preparatory', done: 9, total: 12, next: 'Tomorrow, 5:00 PM' },
-  { id: 's5', name: 'Sahana K.', course: 'Telugu Karaoke', level: 'Preparatory', done: 1, total: 12, next: 'Tomorrow, 6:00 PM' },
+  { id: 's1', name: 'Ananya R.', course: 'Carnatic Classical Vocal', level: 'Preparatory', done: 10, total: 12, next: 'Today, 5:00 PM', status: 'Active', renewal: 0 },
+  { id: 's2', name: 'Karthik M.', course: 'Telugu Film Music', level: 'Preparatory', done: 3, total: 12, next: 'Today, 6:00 PM', status: 'Engaged', renewal: null },
+  { id: 's3', name: 'Meghana S.', course: 'Carnatic Classical Vocal', level: 'Intermediate', done: 15, total: 24, next: 'Today, 7:00 PM', status: 'Active', renewal: null },
+  { id: 's4', name: 'Rohit V.', course: 'Kannada Film Music', level: 'Preparatory', done: 11, total: 12, next: 'Tomorrow, 5:00 PM', status: 'Disengaged', renewal: 1, note: 'Not interested: timing' },
+  { id: 's5', name: 'Sahana K.', course: 'Telugu Karaoke', level: 'Preparatory', done: 12, total: 12, next: 'Not booked', status: 'Subscription expired', renewal: 2 },
 ]
 
 export const todaysClasses = [

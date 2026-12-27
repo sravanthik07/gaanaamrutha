@@ -17,25 +17,28 @@ body { margin: 0; }
 a { color: var(--maroon); font-weight: 600; text-decoration-color: var(--zari); text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--zari); outline-offset: 2px; }
 
-header {
-  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px;
-  padding: 12px 24px; background: var(--maroon-deep); color: var(--ivory);
-  border-bottom: 3px solid var(--zari);
-}
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.page { display: flex; flex-direction: column; min-width: 0; }
+aside { background: var(--maroon-deep); border-right: 3px solid var(--zari); padding: 18px 12px; }
+aside a { display: block; color: var(--ivory); text-decoration: none; font-weight: 400; }
+.brand { font: 1.5rem/1.1 var(--display); color: var(--zari-light); padding: 0 10px 18px; }
+.brand small { display: block; font-size: .85rem; color: var(--ivory); }
+nav a { padding: 9px 10px; border-left: 3px solid transparent; }
+nav a[aria-current='page'] { background: var(--maroon); border-color: var(--zari-light); color: var(--zari-light); }
+.menu { display: none; }
+
 /* temple border, as on the edge of a silk sari */
+header {
+  position: relative; display: flex; justify-content: flex-end; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  padding: 14px 24px; background: var(--maroon); color: var(--ivory); border-bottom: 3px solid var(--zari);
+}
 header::after {
   content: ''; position: absolute; inset: 100% 0 auto; height: 14px;
   background: url('./assets/border.svg') repeat-x center top; z-index: 1;
 }
-header a { color: var(--ivory); text-decoration: none; font-weight: 400; }
-.brand { font: 1.6rem/1.1 var(--display); color: var(--zari-light) !important; }
-.brand small { display: block; font-size: .85rem; color: var(--ivory); }
-nav { display: flex; gap: 20px; }
-nav a { padding: 4px 2px; border-bottom: 2px solid transparent; }
-nav a[aria-current='page'] { border-color: var(--zari-light); color: var(--zari-light); }
-.who { margin-left: auto; }
+header a { color: var(--zari-light); font-weight: 400; text-decoration: none; border: 1px solid var(--zari); padding: 3px 14px; }
 .notice { margin: 0; padding: 22px 24px 0; text-align: center; font-size: .9rem; color: var(--muted); }
-main { max-width: 780px; margin: 0 auto; padding: 16px 20px 32px; }
+main { flex: 1; width: 100%; max-width: 940px; margin: 0 auto; padding: 16px 20px 32px; }
 
 h1, h2 { font-family: var(--display); font-weight: 400; color: var(--maroon); line-height: 1.2; }
 h1 { font-size: 2.4rem; margin: 16px 0 4px; }
@@ -60,16 +63,8 @@ h2::after {
 .hero h1 { color: var(--zari-light); margin-top: 8px; }
 .hero p { margin: 0 0 20px; }
 
-/* three mandapam arches */
-.arches { display: grid; grid-template-columns: repeat(3, minmax(0, 170px)); justify-content: center; gap: 14px; margin: 0; padding-bottom: 6px; }
-.arches div {
-  display: flex; flex-direction: column-reverse; justify-content: flex-start;
-  padding: 26px 6px 12px; background: var(--ivory); color: var(--ink);
-  border-radius: 999px 999px 0 0;
-  box-shadow: inset 0 0 0 4px var(--ivory), inset 0 0 0 5px var(--zari);
-}
-.arches dt { font-size: 1rem; }
-.arches dd { margin: 0; font: 2.6rem/1.2 var(--display); color: var(--maroon); }
+.hero p { margin-bottom: 18px; }
+.hero p a { color: var(--ivory); }
 
 .list { list-style: none; margin: 0; padding: 0; }
 .list li {
@@ -85,10 +80,35 @@ input[type='search'] { width: 100%; padding: 10px 14px; border: 1px solid var(--
 progress { width: 100%; accent-color: var(--maroon); }
 footer { padding: 18px; text-align: center; white-space: pre-wrap; background: var(--maroon-deep); color: var(--zari-light); border-top: 3px solid var(--zari); font-family: var(--display); }
 
-@media (max-width: 520px) {
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.filters input { flex: 1 1 220px; width: auto; }
+select { padding: 10px 12px; border: 1px solid var(--zari); background: #fff; font: inherit; max-width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chips button, .menu { font: inherit; cursor: pointer; padding: 4px 14px; border: 1px solid var(--zari); border-radius: 99px; background: transparent; color: var(--maroon); }
+.chips button[aria-pressed='true'] { background: var(--maroon); color: var(--ivory); }
+.chips span { margin-left: 4px; font-weight: 600; }
+.months { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 8px; }
+input[type='checkbox'] { accent-color: var(--maroon); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font: 400 1rem var(--display); color: var(--maroon); border-block: 1px solid var(--zari); }
+th, td { padding: 10px 8px; vertical-align: top; }
+td { border-bottom: 1px solid #eadcc0; }
+td small { display: block; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .shell { display: block; }
+  aside { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-right: 0; padding: 12px; }
+  .brand { padding-bottom: 0; }
+  .menu { display: block; color: var(--zari-light); }
+  nav { display: none; width: 100%; padding-top: 10px; }
+  aside.open nav { display: block; }
+  thead { display: none; }
+  table, tbody, tr { display: block; }
+  tr { border: 1px solid var(--zari); margin-bottom: 12px; padding: 6px 4px; }
+  td { display: grid; grid-template-columns: 110px 1fr; border: 0; padding: 4px 8px; }
+  td::before { content: attr(data-label); color: var(--muted); grid-row: span 2; }
+  td small { grid-column: 2; }
   .hero::before, .hero::after { top: -130px; opacity: .3; }
   .hero::before { left: -130px; }
   .hero::after { right: -130px; }
-  .arches { gap: 10px; }
-  .arches dt { font-size: .85rem; white-space: nowrap; }
 }
