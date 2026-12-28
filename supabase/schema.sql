@@ -5,15 +5,16 @@ create type user_role as enum ('office', 'teacher', 'student');
 create table profiles (
   id uuid primary key references auth.users on delete cascade,
   role user_role not null,
-  full_name text not null
+  full_name text not null,
+  time_zone text not null default 'Asia/Kolkata'
 );
 
 create table courses (
   id bigint generated always as identity primary key,
   name text not null,
-  level text not null,
+  year text not null check (year in ('Adya', 'Madhya', 'Purna', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th')),
   total_classes int not null check (total_classes > 0),
-  unique (name, level)
+  unique (name, year)
 );
 
 create table enrolments (
@@ -23,6 +24,7 @@ create table enrolments (
   course_id bigint not null references courses,
   started_on date not null default current_date,
   renewal_due_on date,
+  fee_per_class int check (fee_per_class >= 0),
   unique (student_id, course_id)
 );
 
@@ -31,7 +33,16 @@ create table classes (
   enrolment_id bigint not null references enrolments on delete cascade,
   starts_at timestamptz not null,
   topic text,
-  completed boolean not null default false
+  attendance text check (attendance in ('present', 'absent')),
+  rescheduled_to timestamptz
+);
+
+create table payments (
+  id bigint generated always as identity primary key,
+  enrolment_id bigint not null references enrolments on delete cascade,
+  classes int not null check (classes > 0),
+  amount int not null check (amount >= 0),
+  paid_on date not null
 );
 
 create table recordings (
@@ -58,6 +69,7 @@ alter table enrolments enable row level security;
 alter table classes enable row level security;
 alter table recordings enable row level security;
 alter table reviews enable row level security;
+alter table payments enable row level security;
 
 -- security definer lets policies read the caller's role without recursion
 create function my_role() returns user_role
@@ -78,6 +90,7 @@ create policy office_all on enrolments for all using (my_role() = 'office');
 create policy office_all on classes for all using (my_role() = 'office');
 create policy office_all on recordings for all using (my_role() = 'office');
 create policy office_all on reviews for all using (my_role() = 'office');
+create policy office_all on payments for all using (my_role() = 'office');
 
 create policy read_self_and_linked on profiles for select using (
   id = auth.uid()
@@ -89,6 +102,7 @@ create policy read_courses on courses for select using (auth.uid() is not null);
 create policy read_own on enrolments for select using (auth.uid() in (student_id, teacher_id));
 create policy read_own on classes for select using (is_my_enrolment(enrolment_id));
 create policy teacher_update on classes for update using (is_my_teaching(enrolment_id));
+create policy read_own on payments for select using (is_my_enrolment(enrolment_id));
 create policy read_own on recordings for select using (is_my_enrolment(enrolment_id));
 create policy student_submit on recordings for insert with check (
   exists (select 1 from enrolments e where e.id = enrolment_id and e.student_id = auth.uid())

@@ -74,7 +74,7 @@ export default function StudentTable({ initialTab }: { initialTab?: string }) {
             {shown.map((s) => (
               <tr key={s.id}>
                 <td data-label="Student"><a href={`#/students/${s.id}`}>{s.name}</a></td>
-                <td data-label="Course">{s.course}<small>{s.level}</small></td>
+                <td data-label="Course">{s.course}<small>{s.year} year</small></td>
                 <td data-label="Classes left">{s.total - s.done}</td>
                 <td data-label="Next class">{s.next}</td>
                 <td data-label="Renewal">

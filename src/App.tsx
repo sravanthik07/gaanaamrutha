@@ -4,11 +4,17 @@ import Home from './pages/Home'
 import Classes from './pages/Classes'
 import Students from './pages/Students'
 import Student from './pages/Student'
+import Attendance from './pages/Attendance'
+import Courses from './pages/Courses'
+import Assignments from './pages/Assignments'
+import Practice from './pages/Practice'
 
 const MENU = [
   ['', 'Home'],
   ['classes', 'My classes'],
   ['students', 'Students'],
+  ['attendance', 'Attendance'],
+  ['courses', 'Courses'],
   ['exams', 'Graded exams'],
   ['assignments', 'Assignments'],
   ['practice', 'Practice'],
@@ -36,6 +42,10 @@ export default function App() {
   if (page === '') content = <Home />
   else if (page === 'classes') content = <Classes />
   else if (page === 'students') content = id && id !== 'renewals' ? <Student id={id} /> : <Students tab={id} />
+  else if (page === 'attendance') content = <Attendance key={id} id={id} />
+  else if (page === 'courses') content = <Courses />
+  else if (page === 'assignments') content = <Assignments />
+  else if (page === 'practice') content = <Practice />
   else {
     const item = MENU.find(([path]) => path === page)
     content = (
@@ -63,7 +73,7 @@ export default function App() {
       <div className="page">
         <header>
           <a href="#/students/renewals">Renewals</a>
-          <a href="#/classes">Calendar</a>
+          <a href="#/attendance">Attendance</a>
           <span>{teacher.name}</span>
         </header>
         <p className="notice">Preview with sample data. Login is not connected yet.</p>

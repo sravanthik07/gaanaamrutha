@@ -135,3 +135,28 @@ input[type='search'], select { background: #fffdf7; }
   .hero::before { left: -165px; }
   .hero::after { right: -165px; }
 }
+
+h3 { font: 400 1.25rem var(--display); color: var(--maroon); margin: 24px 0 4px; }
+h4 { font: 400 1.05rem var(--display); margin: 8px 0; padding-bottom: 4px; border-bottom: 1px solid var(--zari); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0; padding: 0; }
+.tags li { border: 1px solid var(--zari); padding: 2px 14px; }
+.tags li[aria-current] { background: var(--maroon); color: var(--ivory); }
+.papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 28px; align-items: start; }
+.papers .list small { text-align: right; }
+.files { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.paid { color: var(--muted); margin: 0 0 8px; }
+td input[type='date'] { font: inherit; font-size: .9rem; max-width: 150px; border: 1px solid #eadcc0; background: #fffdf7; }
+td select { padding: 2px 6px; font-size: .95rem; }
+td select.present { background: var(--maroon); color: var(--ivory); }
+td select.absent { border: 2px solid var(--maroon); color: var(--maroon); font-weight: 600; }
+
+/* swara keyboard: 7 white keys per octave, black keys laid over the joins */
+.keyboard-scroll { overflow-x: auto; margin-top: 16px; }
+.keyboard { display: flex; min-width: 760px; }
+.octave { flex: 1; text-align: center; }
+.keys { position: relative; display: flex; height: 190px; }
+.keys button { font: .8rem/1.2 'EB Garamond', serif; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 8px; }
+.keys .white { flex: 1; background: #fff; color: var(--ink); border: 1px solid var(--zari); }
+.keys .black { position: absolute; top: 0; width: 10%; height: 62%; translate: -50% 0; background: var(--maroon-deep); color: var(--ivory); border: 1px solid var(--zari); z-index: 1; padding-inline: 1px; }
+.keys button:active { background: var(--zari-light); color: var(--ink); }
+.k1 { left: 14.29%; } .k3 { left: 28.57%; } .k6 { left: 57.14%; } .k8 { left: 71.43%; } .k10 { left: 85.71%; }
