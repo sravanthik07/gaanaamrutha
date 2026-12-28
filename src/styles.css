@@ -190,3 +190,15 @@ audio { max-width: 240px; height: 34px; }
   .split { display: block; }
   .people { display: flex; flex-wrap: wrap; width: auto; padding: 0 0 12px; }
 }
+
+/* stronger traditional backdrop: large mandalas in two corners, kept at the edges so text stays clear */
+.page main::after { right: -260px; bottom: -240px; width: 600px; height: 600px; opacity: .45; }
+.page main::before {
+  content: ''; position: fixed; right: -210px; top: -150px; width: 440px; height: 440px;
+  background: url('./assets/mandala.svg') center / contain; opacity: .38; z-index: -1; pointer-events: none;
+}
+aside::after { opacity: .48; }
+@media (max-width: 760px) {
+  .page main::after { right: -320px; bottom: -320px; opacity: .3; }
+  .page main::before { right: -290px; top: 60px; opacity: .3; }
+}
