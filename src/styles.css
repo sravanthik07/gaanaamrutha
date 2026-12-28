@@ -1,9 +1,9 @@
 :root {
-  --maroon: #6e0f24;
-  --maroon-deep: #4a0817;
+  --maroon: #8e2441;
+  --maroon-deep: #7a1d37;
   --zari: #b98a2c;
   --zari-light: #e6c77a;
-  --ivory: #fffdf8;
+  --ivory: #fbf6e9;
   --ink: #33161b;
   --muted: #735a55;
   --display: 'Marcellus', Georgia, serif;
@@ -56,7 +56,7 @@ h2::after {
 }
 .hero::before, .hero::after {
   content: ''; position: absolute; top: -90px; width: 220px; height: 220px;
-  background: url('./assets/kolam.svg') center / contain; opacity: .45;
+  background: url('./assets/mandala.svg') center / contain; opacity: .45;
 }
 .hero::before { left: -90px; }
 .hero::after { right: -90px; }
@@ -111,4 +111,27 @@ td small { display: block; color: var(--muted); font-size: .9rem; }
   .hero::before, .hero::after { top: -130px; opacity: .3; }
   .hero::before { left: -130px; }
   .hero::after { right: -130px; }
+}
+
+/* mandala touches on the ivory page and side menu */
+.page { position: relative; isolation: isolate; overflow: hidden; }
+.page main::after {
+  content: ''; position: fixed; right: -230px; bottom: -230px; width: 520px; height: 520px;
+  background: url('./assets/mandala.svg') center / contain; opacity: .22; z-index: -1; pointer-events: none;
+}
+aside { position: relative; overflow: hidden; }
+aside::after {
+  content: ''; position: absolute; left: -110px; bottom: -110px; width: 320px; height: 320px;
+  background: url('./assets/mandala.svg') center / contain; opacity: .3; pointer-events: none;
+}
+.hero { padding-block: 34px 16px; }
+.hero::before, .hero::after { top: 50%; width: 250px; height: 250px; translate: 0 -50%; opacity: .55; }
+.hero::before { left: -110px; }
+.hero::after { right: -110px; }
+input[type='search'], select { background: #fffdf7; }
+@media (max-width: 760px) {
+  aside::after { display: none; }
+  .hero::before, .hero::after { top: 50%; opacity: .25; }
+  .hero::before { left: -165px; }
+  .hero::after { right: -165px; }
 }
