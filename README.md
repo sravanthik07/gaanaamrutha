@@ -19,9 +19,10 @@ npm run build   # type-check and build
 - [x] Attendance sheet per student (marks are not saved yet)
 - [x] Assignments list (no file upload yet)
 - [x] Practice: three octave swara keyboard
-- [ ] Reference recordings
-- [ ] Review and scoring
-- [ ] Graded exams and certificates
+- [x] Reference recordings (kept on the device until uploads are connected)
+- [x] Review and scoring (not saved yet)
+- [x] Graded exams and certificate preview
+- [x] Messages and profile (not saved yet)
 
 The app currently uses sample data (`src/data.ts`) and has no login or backend.
 Do not put real student details in it until both are added.

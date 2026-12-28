@@ -28,7 +28,7 @@ export default function Student({ id }: { id: string }) {
           <p>Nothing waiting.</p>
         ) : (
           <ul className="list">
-            {takes.map((r) => <li key={r.id}>{r.lesson}</li>)}
+            {takes.map((r) => <li key={r.id}>{r.lesson}<a href={`#/review/${r.id}`}>Review</a></li>)}
           </ul>
         )}
       </section>

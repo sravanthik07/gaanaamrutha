@@ -34,11 +34,12 @@ export default function Classes() {
             const d = due(r.submittedAt)
             return (
               <li key={r.id}>
-                <span>
+                <span className="grow">
                   <a href={`#/students/${r.studentId}`}>{studentOf(r.studentId).name}</a>
                   <small>{r.lesson}</small>
                 </span>
                 <span className={d.late ? 'badge late' : 'badge'}>{d.text}</span>
+                <a href={`#/review/${r.id}`}>Review</a>
               </li>
             )
           })}

@@ -23,8 +23,8 @@ aside { background: var(--maroon-deep); border-right: 3px solid var(--zari); pad
 aside a { display: block; color: var(--ivory); text-decoration: none; font-weight: 400; }
 .brand { font: 1.5rem/1.1 var(--display); color: var(--zari-light); padding: 0 10px 18px; }
 .brand small { display: block; font-size: .85rem; color: var(--ivory); }
-nav a { padding: 9px 10px; border-left: 3px solid transparent; }
-nav a[aria-current='page'] { background: var(--maroon); border-color: var(--zari-light); color: var(--zari-light); }
+aside nav a { padding: 9px 10px; border-left: 3px solid transparent; }
+aside nav a[aria-current='page'] { background: var(--maroon); border-color: var(--zari-light); color: var(--zari-light); }
 .menu { display: none; }
 
 /* temple border, as on the edge of a silk sari */
@@ -100,7 +100,7 @@ td small { display: block; color: var(--muted); font-size: .9rem; }
   aside { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-right: 0; padding: 12px; }
   .brand { padding-bottom: 0; }
   .menu { display: block; color: var(--zari-light); }
-  nav { display: none; width: 100%; padding-top: 10px; }
+  aside nav { display: none; width: 100%; padding-top: 10px; }
   aside.open nav { display: block; }
   thead { display: none; }
   table, tbody, tr { display: block; }
@@ -160,3 +160,33 @@ td select.absent { border: 2px solid var(--maroon); color: var(--maroon); font-w
 .keys .black { position: absolute; top: 0; width: 10%; height: 62%; translate: -50% 0; background: var(--maroon-deep); color: var(--ivory); border: 1px solid var(--zari); z-index: 1; padding-inline: 1px; }
 .keys button:active { background: var(--zari-light); color: var(--ink); }
 .k1 { left: 14.29%; } .k3 { left: 28.57%; } .k6 { left: 57.14%; } .k8 { left: 71.43%; } .k10 { left: 85.71%; }
+
+.grow { margin-right: auto; }
+.empty { color: var(--muted); border: 1px dashed var(--zari); padding: 14px; }
+.form { display: grid; gap: 14px; max-width: 520px; }
+.form label span { display: block; margin-bottom: 4px; }
+.form input:not([type='range']), textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--zari); background: #fffdf7; font: inherit; }
+input[type='range'] { width: 100%; accent-color: var(--maroon); }
+button.primary { justify-self: start; font: inherit; cursor: pointer; padding: 8px 22px; background: var(--maroon); color: var(--ivory); border: 1px solid var(--zari); }
+button.link { font: inherit; font-weight: 600; cursor: pointer; padding: 0; border: 0; background: none; color: var(--maroon); text-decoration: underline var(--zari); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.split { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; }
+.people { display: block; }
+.people a { display: block; padding: 8px 12px; text-decoration: none; border-bottom: 1px solid #eadcc0; }
+.people a[aria-current] { background: var(--maroon); color: var(--ivory); }
+.thread { min-height: 120px; margin-bottom: 12px; }
+.thread p:not(.empty) { width: fit-content; max-width: 80%; margin: 8px 0 8px auto; padding: 8px 14px; background: var(--maroon); color: var(--ivory); overflow-wrap: anywhere; }
+details { border-bottom: 1px solid var(--zari); }
+summary { cursor: pointer; padding: 10px 0; font-family: var(--display); color: var(--maroon); }
+.file { position: relative; cursor: pointer; border: 1px solid var(--zari); padding: 2px 14px; color: var(--maroon); }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 3px solid var(--zari); }
+audio { max-width: 240px; height: 34px; }
+.certificate { margin-top: 28px; padding: 28px 16px; text-align: center; border: 3px double var(--zari); outline: 6px solid var(--maroon); outline-offset: -14px; background: #fffdf7; }
+.certificate h2 { justify-content: center; margin: 0; }
+.certificate h2::after { display: none; }
+.certificate .who { font: 2rem var(--display); color: var(--maroon); margin: 8px 0; }
+@media (max-width: 760px) {
+  .split { display: block; }
+  .people { display: flex; flex-wrap: wrap; width: auto; padding: 0 0 12px; }
+}

@@ -8,6 +8,11 @@ import Attendance from './pages/Attendance'
 import Courses from './pages/Courses'
 import Assignments from './pages/Assignments'
 import Practice from './pages/Practice'
+import Review from './pages/Review'
+import Exams from './pages/Exams'
+import Messages from './pages/Messages'
+import Resources from './pages/Resources'
+import Profile from './pages/Profile'
 
 const MENU = [
   ['', 'Home'],
@@ -46,15 +51,12 @@ export default function App() {
   else if (page === 'courses') content = <Courses />
   else if (page === 'assignments') content = <Assignments />
   else if (page === 'practice') content = <Practice />
-  else {
-    const item = MENU.find(([path]) => path === page)
-    content = (
-      <>
-        <h1>{item ? item[1] : 'Page not found'}</h1>
-        <p>{item ? 'This page is not built yet.' : 'Choose a page from the menu.'}</p>
-      </>
-    )
-  }
+  else if (page === 'review') content = <Review key={id} id={id} />
+  else if (page === 'exams') content = <Exams />
+  else if (page === 'messages') content = <Messages key={id} id={id} />
+  else if (page === 'resources') content = <Resources />
+  else if (page === 'profile') content = <Profile />
+  else content = <><h1>Page not found</h1><p>Choose a page from the menu.</p></>
 
   return (
     <div className="shell">
